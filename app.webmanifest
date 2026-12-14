@@ -1,0 +1,5 @@
+{
+ "name":"Les pronoms personnels","short_name":"Pronoms","lang":"fr",
+ "start_url":"./","scope":"./","display":"standalone","theme_color":"#fff9eb","background_color":"#fff9eb",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]
+}
