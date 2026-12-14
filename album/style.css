@@ -1,4 +1,4 @@
-@font-face{font-family:Nunito;src:url(nunito.ttf);font-weight:900;font-display:swap}
+@font-face{font-family:Nunito;src:url(../nunito.ttf);font-weight:900;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(#eddfc7 1px, transparent 1.4px) center/20px 20px,#fff9eb;display:grid;place-items:center;overscroll-behavior:none;user-select:none;-webkit-user-select:none;color:#203856;font:900 1rem Nunito, sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{--light:#ccf0b2;--ink:#235b3d;--accent:#40875c;width:min(94vw,105vh,940px);width:min(94vw,105dvh,940px);container-type:inline-size;touch-action:pan-y pinch-zoom}
@@ -11,7 +11,7 @@ button svg{width:1em;height:1em}
 #number{width:100%;height:9cqw;background:var(--light);color:var(--ink);font-size:4.7cqw;letter-spacing:-.02em}
 #number svg:first-child{width:1.32em}
 main:not(.plural) #others{display:none}
-#park{position:relative;background:#c9ebff url(album/park.webp) center 52% / cover;cursor:pointer}
+#park{position:relative;background:#c9ebff url(park.webp) center 52% / cover;cursor:pointer}
 #stage{display:block;width:100%;overflow:visible}
 #rank{position:absolute;z-index:1;top:2cqw;left:50%;translate:-50%;font-size:3.1cqw;border-radius:3em;background:#fffffff5;box-shadow:0 .35cqw #4b88962b;padding:.22em .75em;white-space:nowrap}
 sup{font-size:.57em;vertical-align:super}

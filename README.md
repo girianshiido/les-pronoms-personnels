@@ -17,3 +17,5 @@ Police Nunito, SIL Open Font License 1.1, voir OFL.txt.
 La version principale assemble des poses dessinées à la gouache numérique sur un décor fixe dans un canevas HTML. Les planches WebP ont été créées avec OpenAI. Le mouvement des lèvres suit la lecture du pronom. Si la réduction des animations est activée, chaque geste reste dans sa position explicite.
 
 [Version vectorielle d’origine](https://girianshiido.github.io/les-pronoms-personnels/vectoriel/), également conservée sous le tag Git `version-vectorielle`. Les deux versions disposent de caches indépendants.
+
+Pour une installation antérieure, [accès direct à l’album](https://girianshiido.github.io/les-pronoms-personnels/album.html). Garder album.html identique à index.html.
