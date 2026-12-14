@@ -5,7 +5,7 @@ const descriptions=['La femme pose la main sur sa poitrine.','La femme montre lâ
 const stage=$('#stage'),main=$('main'),park=$('#park')
 const soundIcon='<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 11H9L16 5Q18 4 18 7V25Q18 28 16 27L9 21H3Q1 21 1 19V13Q1 11 3 11"/><path class="waves" d="M22 11Q26 16 22 21M26 6Q34 16 26 26" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg>'
 for(const b of document.querySelectorAll('#rank,#word,#number'))b.insertAdjacentHTML('beforeend',soundIcon)
-let index=0, start=0,people=[],mouth,balloon,playing,request=0
+let index=0, start=0,playing,request=0
 const voice=new Audio()
 const clips=['je','tu','il','elle','on','nous','vous','il','elle']
 const audioPath=key=>'audio/'+key+'.wav'
@@ -33,7 +33,7 @@ function repeatWord(){say(clips[index],$('#word'))}
 $('#word').onclick=repeatWord
 $('#number').onclick=()=>say(index<5?'singulier':'pluriel',$('#number'))
 $('#rank').onclick=()=>say(person[index],$('#rank'))
-const background=scenery()
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("")
 function show(next,read=true){
  index=(next+9)%9
  const p=person[index],word=words[index]
@@ -44,34 +44,17 @@ function show(next,read=true){
  $('#word span').textContent=word
  $('#dots').innerHTML=repeat(9,j=>j===index?'<i class="active"></i>':'<i></i>')
  stage.setAttribute('aria-label',descriptions[index])
- stage.innerHTML=background+scene(index,word)
- people=[...stage.querySelectorAll('.actor')].map((node,j)=>({...actors[j],node,eyes:node.querySelector('.eyes'),head:node.querySelector('.head'),arms:node.querySelectorAll('[data-pose]')}))
- balloon=$('#balloon')
- mouth=$('#mouth')
  start=performance.now()
  paint(start)
  if(read)repeatWord()
 }
-function ease(t){return (1-Math.cos(Math.PI*Math.min(1,Math.max(0,t))))/2}
 function paint(now){
- const time=(now-start)%3500
- const t=reduce.matches?1:ease(time/420)-ease((time-2220)/780)
- people.forEach(({node,eyes,head,arms,slide,x,y,scale},j)=>{
-  if(slide)node.setAttribute('transform','translate('+(x+slide*t)+' '+y+') scale('+scale+')')
-  const blink=!reduce.matches&&((now+j*971)%3920)<120
-  eyes.setAttribute('transform',blink?'translate(0 4) scale(1 .1)':'')
-  head.setAttribute('transform',reduce.matches?'':'translate(0 '+(Math.sin(now*.003+j)*1.6)+') rotate('+(slide?Math.sign(slide)*t*6:0)+' 0 -210)')
-  arms.forEach(arm=>moveArm(arm,t))
- })
+ const time=reduce.matches?900:(now-start)%3900
  const speaking=playing===$('#word')&&!voice.paused
- const open=speaking? .5+.5*Math.abs(Math.sin(voice.currentTime*15)): .25
- mouth.setAttribute('transform','translate(0 21) scale(1 '+open+') translate(0 -21)')
- balloon.setAttribute('transform','scale('+(reduce.matches?1:.78+.22*ease(time/240)-.22*ease((time-2450)/550))+')')
- balloon.style.opacity=reduce.matches?1:1-ease((time-2500)/500)+ease((time-3350)/150)
+ drawScene(index,words[index],time,speaking,reduce.matches)
 }
-let last=0
 function animate(now){
- if(now-last>30){paint(now);last=now}
+ paint(now)
  requestAnimationFrame(animate)
 }
 $('#next').onclick=()=>show(index+1)
@@ -91,6 +74,12 @@ main.addEventListener('touchend',e=>{
 main.addEventListener('click',e=>{if(Date.now()-swiped<400)e.stopPropagation()},true)
 park.onclick=e=>{if(!e.target.closest('button'))repeatWord()}
 show(0)
-requestAnimationFrame(animate)
-repeatWord()
+loadAlbum().then(()=>{
+ show(index,false)
+ requestAnimationFrame(animate)
+ if(!request)repeatWord()
+}).catch(()=>{
+ park.classList.add('failed')
+ park.onclick=()=>location.reload()
+})
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')

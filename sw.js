@@ -1,8 +1,9 @@
-const prefix='les-pronoms-personnels-',cacheName=prefix+'2'
-const files=['./','index.html','app.js','art.js','style.css','nunito.ttf','app.webmanifest','icon-192.png','icon-512.png',...'1 2 3 je tu il elle on nous vous singulier pluriel'.split(' ').map(x=>'audio/'+x+'.wav')]
+const prefix='les-pronoms-personnels-',cacheName=prefix+'album-2'
+const files=['album/park.webp','album/hero.webp','album/point.webp','album/cast.webp','album/hug.webp','./','index.html','app.js','art.js','style.css','nunito.ttf','app.webmanifest','icon-192.png','icon-512.png',...'1 2 3 je tu il elle on nous vous singulier pluriel'.split(' ').map(x=>'audio/'+x+'.wav')]
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
+ if(e.request.url.startsWith(self.registration.scope+'vectoriel/'))return
  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
  e.respondWith((async()=>{
   const hit=await (await caches.open(cacheName)).match(e.request,{ignoreSearch:true})

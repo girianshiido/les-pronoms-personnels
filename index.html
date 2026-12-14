@@ -8,13 +8,15 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="nunito.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="album/hero.webp" as="image">
 <link rel="stylesheet" href="style.css">
 <main aria-label="Les pronoms personnels">
  <section>
   <button id="number"><svg viewBox="0 0 56 40" aria-hidden="true"><defs><g id="bust" fill="currentColor"><circle cy="10" r="8"/><path d="M-13 34 Q-13 19 0 20 Q13 19 13 34Q13 37 10 37H-10Q-13 37-13 34"/></g></defs><g id="others" opacity=".6"><use href="#bust" transform="translate(9 9) scale(.7)"/><use href="#bust" transform="translate(47 9) scale(.7)"/></g><use href="#bust" x="28"/></svg><span></span></button>
   <div id="park">
    <button id="rank"><span></span></button>
-   <svg id="stage" viewBox="0 0 800 480" role="img"></svg>
+   <canvas id="stage" width="1600" height="960" role="img"></canvas>
+   <div id="retry">Toucher pour recharger</div>
   </div>
   <nav aria-label="Changement de pronom">
    <button id="prev" aria-label="Pronom précédent"><svg viewBox="0 0 32 32"><path d="M20 6 10 16 20 26"/></svg></button>

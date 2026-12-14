@@ -11,7 +11,7 @@ button svg{width:1em;height:1em}
 #number{width:100%;height:9cqw;background:var(--light);color:var(--ink);font-size:4.7cqw;letter-spacing:-.02em}
 #number svg:first-child{width:1.32em}
 main:not(.plural) #others{display:none}
-#park{position:relative;background:linear-gradient(#bfe9fa,#fffae5 78%);cursor:pointer}
+#park{position:relative;background:#c9ebff url(album/park.webp) center 52% / cover;cursor:pointer}
 #stage{display:block;width:100%;overflow:visible}
 #rank{position:absolute;z-index:1;top:2cqw;left:50%;translate:-50%;font-size:3.1cqw;border-radius:3em;background:#fffffff5;box-shadow:0 .35cqw #4b88962b;padding:.22em .75em;white-space:nowrap}
 sup{font-size:.57em;vertical-align:super}
@@ -29,7 +29,7 @@ i.active{background:var(--accent);width:3.3cqw}
  main{width:96vw}
  section{border-radius:6cqw}
  #number{font-size:7cqw;height:15cqw}
- #park{padding-top:14cqw}
+ #park{padding-top:min(12cqw,8vh)}
  #rank{top:3cqw;font-size:5.2cqw;min-height:42px}
  nav{height:23cqw}
  #word{font-size:14cqw}
@@ -44,7 +44,7 @@ i.active{background:var(--accent);width:3.3cqw}
  #prev{left:-14cqw}#next{right:-14cqw}
  #word{margin:auto;font-size:9cqw}
  #number{border-radius:3cqw 3cqw 0 0;height:8cqw}
- #stage{height:49cqw}
+ #stage{height:49cqw;object-fit:contain;object-position:center bottom}
  #dots{margin-top:1.7cqw}
 }
 #park{overflow:hidden}
@@ -52,3 +52,8 @@ i.active{background:var(--accent);width:3.3cqw}
  main{width:min(77vw,131dvh)}
  #rank{top:1cqw;font-size:2.9cqw}
 }
+
+#retry{display:none}
+.failed #retry{display:block;position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);white-space:nowrap;background:white;padding:1em;border-radius:20px}
+#stage{pointer-events:none}
+#rank{box-shadow:0 2px 6px #46576925}
