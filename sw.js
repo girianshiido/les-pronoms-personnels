@@ -1,4 +1,4 @@
-const prefix='les-pronoms-personnels-',cacheName=prefix+'album-3'
+const prefix='les-pronoms-personnels-',cacheName=prefix+'album-4'
 const files=['album/park.webp','album/hero.webp','album/point.webp','album/cast.webp','album/hug.webp','./','index.html','album.html','album/app.js','album/art.js','album/style.css','nunito.ttf','app.webmanifest','icon-192.png','icon-512.png',...'1 2 3 je tu il elle on nous vous singulier pluriel'.split(' ').map(x=>'audio/'+x+'.wav')]
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(file=>new Request(file,{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))

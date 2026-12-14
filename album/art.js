@@ -24,7 +24,7 @@ const poses={
 }
 function speaker(sheet,body,face,x,h){
  const [left,top,cx]=poses[sheet][body]
- const [fx,fy,fc]=poses[sheet][face]
+ const [,fy,fc]=poses[sheet][face]
  const z=h/490
  // La jonction passe dans le cou, sous le menton et au-dessus du col.
  const split=234
@@ -32,7 +32,14 @@ function speaker(sheet,body,face,x,h){
  brush.translate(x,480-h)
  brush.scale(z,z)
  brush.drawImage(sheets[sheet],left,top+split,512,500-split,left-cx,split,512,500-split)
- brush.drawImage(sheets[sheet],fx,fy,512,split,fx-fc,0,512,split)
+ // Les doigts levés dépassent la ligne du cou. Seule la bande centrale
+ // change avec les lèvres. Les deux côtés restent liés au geste du bras.
+ const radius=144
+ const leftWidth=cx-left-radius
+ const rightWidth=left+512-cx-radius
+ brush.drawImage(sheets[sheet],left,top,leftWidth,split,left-cx,0,leftWidth,split)
+ brush.drawImage(sheets[sheet],fc-radius,fy,2*radius,split,-radius,0,2*radius,split)
+ brush.drawImage(sheets[sheet],cx+radius,top,rightWidth,split,radius,0,rightWidth,split)
  brush.restore()
 }
 function listener(id,x,height){

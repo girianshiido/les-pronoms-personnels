@@ -82,4 +82,4 @@ loadAlbum().then(()=>{
  park.classList.add('failed')
  park.onclick=()=>location.reload()
 })
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?album-3',{updateViaCache:'none'})
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?album-4',{updateViaCache:'none'})
