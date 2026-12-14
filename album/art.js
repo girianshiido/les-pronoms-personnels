@@ -111,12 +111,12 @@ function drawScene(i,word,time,speaking,still){
  }else if(i===1||i===6){
   const group=i===6
   if(group){
-   listener(2,586,354)
-   listener(1,708,274)
-   listener(3,466,249)
+   listener(2,588,274)
+   listener(1,721,264)
+   listener(3,448,254)
   }else listener(1,610,356)
-  speaker('point',step,lips,group?111:205,group?344:373)
-  bx=group?318:388;by=group?191:175;tail=group?-120:-98
+  speaker('point',step,lips,group?104:205,group?344:373)
+  bx=group?311:388;by=group?191:175;tail=group?-120:-98
  }else{
   const male=i===2||i===7,plural=i>=7
   listener(0,88,327)
