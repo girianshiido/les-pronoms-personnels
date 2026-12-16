@@ -23,8 +23,19 @@
    <button id="word" aria-live="polite"><span></span></button>
    <button id="next" aria-label="Pronom suivant"><svg viewBox="0 0 32 32"><path d="M12 6 22 16 12 26"/></svg></button>
   </nav>
+  <div id="answers" role="group" aria-label="Choisis le pronom" hidden></div>
  </section>
- <div id="dots" aria-hidden="true"></div>
+ <footer>
+  <div id="dots" aria-hidden="true"></div>
+  <button id="play" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 3Q4 1 6 2L18 9Q20 10 18 11L6 18Q4 19 4 17Z"/></svg>Jouer</button>
+  <div id="status" role="status" hidden></div>
+ </footer>
+ <section id="results" hidden>
+  <h1 tabindex="-1">Bilan</h1>
+  <strong id="score"></strong>
+  <div id="review"></div>
+  <div id="actions"><button id="back">Cours</button><button id="again">Rejouer</button></div>
+ </section>
 </main>
 <script src="album/art.js"></script>
 <script src="album/app.js"></script>

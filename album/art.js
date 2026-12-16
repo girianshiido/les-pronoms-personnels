@@ -91,7 +91,7 @@ function drawScene(i,word,time,speaking,still){
  const blink=!still&&time>1660&&time<1840
  const hug=step===2&&time>780&&time<2850?3:step
  const pulse=still?1:Math.round(20*Math.min(1,time/240,(3900-time)/490))/20
- const key=[i,step,lips,blink,hug,pulse].join(':')
+ const key=[i,word,step,lips,blink,hug,pulse].join(':')
  if(previous===key)return
  previous=key
  brush.clearRect(0,0,800,480)
