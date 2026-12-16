@@ -165,4 +165,14 @@ loadAlbum().then(()=>{
  park.classList.add('failed')
  park.onclick=()=>location.reload()
 })
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?album-6',{updateViaCache:'none'})
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  let checked=Date.now()
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden && Date.now()-checked>60000){
+    checked=Date.now()
+    reg.update().catch(()=>{})
+   }
+  })
+ }).catch(()=>{})
+}

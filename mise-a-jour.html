@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mise à jour des pronoms personnels</title>
+<style>
+body{background:#fff9eb;color:#203856;font:18px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:95vh;margin:0;text-align:center}
+main{width:min(85%,28em)}h1{font-size:1.55em}a{color:#145581}button{border:none;background:#245674;color:white;padding:.7em 1.4em;font:inherit;border-radius:2em}
+</style>
+<main><h1>Les pronoms personnels</h1>
+<p role="status">Mise à jour en cours…</p>
+<button hidden onclick="location.reload()">Réessayer</button>
+<p><a href="./">Ouvrir le cours</a></p></main>
+<script>
+const statusLine=document.querySelector('[role=status]')
+async function update(){
+ const sw=navigator.serviceWorker
+ if(!sw)throw Error()
+ const reg=await sw.register('./sw.js',{updateViaCache:'none'})
+ if(!reg.installing&&!reg.waiting)await reg.update()
+ const until=Date.now()+45000
+ while(Date.now()<until){
+  const active=sw.controller
+  if(active && active.state==='activated' && active.scriptURL===new URL('./sw.js',location.href).href){
+   const version=await new Promise(resolve=>{
+    const channel=new MessageChannel()
+    channel.port1.onmessage=e=>resolve(e.data)
+    setTimeout(()=>resolve(''),750)
+    active.postMessage('version',[channel.port2])
+   })
+   if(version.startsWith('les-pronoms-personnels-album-')&&!reg.installing&&!reg.waiting){
+    statusLine.textContent='Mise à jour terminée.'
+    location.replace('./')
+    return
+   }
+  }
+  await new Promise(resolve=>setTimeout(resolve,250))
+ }
+ throw Error()
+}
+update().catch(()=>{
+ statusLine.textContent='La mise à jour n’a pas abouti. Vérifie la connexion et ouvre ce lien dans Chrome.'
+ document.querySelector('button').hidden=false
+})
+</script></html>
